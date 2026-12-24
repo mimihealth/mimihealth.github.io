@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mimi — Hamilelik Takibi</title>
-  <meta name="description" content="Bebeğinin 40 haftalık gelişimini, tekme sayacını, kasılma zamanlayıcısını ve doktor randevularını tek yerden sevgiyle takip et." />
+  <title>Mimi — Pregnancy Tracker</title>
+  <meta name="description" content="Mimi: Track your 40-week pregnancy journey, baby growth, kicks, contractions, and appointments in one calm, private space." />
   <link rel="icon" type="image/png" href="mimi-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,19 +17,20 @@
       --muted: #6b7280;
       --brand: #ef4444;
       --brand-dark: #dc2626;
-      --brand-soft: rgba(239, 68, 68, 0.08);
+      --brand-soft: rgba(239, 68, 68, 0.09);
       --border: rgba(17, 24, 39, 0.08);
+      --shadow: 0 1px 2px rgba(17, 24, 39, 0.03), 0 12px 32px rgba(17, 24, 39, 0.04);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: radial-gradient(circle at 50% 0%, rgba(239, 68, 68, 0.08) 0%, var(--bg) 52%);
+      background: radial-gradient(ellipse 80% 45% at 50% 0%, rgba(239, 68, 68, 0.09) 0%, var(--bg) 65%);
       color: var(--text);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -37,12 +38,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 28px 0;
+      gap: 16px;
+      padding: 24px 0;
+      flex-wrap: wrap;
     }
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       text-decoration: none;
       color: var(--text);
       font-weight: 800;
@@ -50,13 +53,19 @@
       letter-spacing: -0.02em;
     }
     .brand img {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
     }
     nav {
       display: flex;
-      gap: 24px;
+      gap: 18px;
       font-size: 14px;
       font-weight: 600;
     }
@@ -66,142 +75,498 @@
       transition: color 0.15s ease;
     }
     nav a:hover { color: var(--brand); }
+    .lang-select {
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      outline: none;
+    }
+    .lang-select:focus { border-color: var(--brand); }
+
     .hero {
       text-align: center;
-      padding: 56px 0 64px;
+      padding: 44px 0 48px;
     }
     .hero-icon {
-      width: 96px;
-      height: 96px;
-      border-radius: 26px;
-      box-shadow: 0 18px 40px rgba(239, 68, 68, 0.18);
-      margin-bottom: 28px;
+      width: 88px;
+      height: 88px;
+      border-radius: 24px;
+      box-shadow: 0 18px 40px rgba(239, 68, 68, 0.22);
+      margin-bottom: 22px;
     }
     .pill {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       background: var(--brand-soft);
       color: var(--brand-dark);
       font-size: 13px;
       font-weight: 700;
       padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     h1 {
-      font-size: clamp(34px, 5vw, 52px);
+      font-size: clamp(34px, 5vw, 50px);
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.12;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .lead {
-      max-width: 580px;
-      margin: 0 auto 32px;
-      font-size: 18px;
+      max-width: 560px;
+      margin: 0 auto 28px;
+      font-size: 17px;
       color: var(--muted);
+    }
+    .cta-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
     }
     .cta {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: var(--brand);
+      background: var(--text);
       color: #fff;
       font-weight: 700;
-      font-size: 16px;
-      padding: 15px 28px;
+      font-size: 15px;
+      padding: 14px 26px;
       border-radius: 16px;
       text-decoration: none;
-      box-shadow: 0 10px 24px rgba(239, 68, 68, 0.28);
+      box-shadow: 0 10px 24px rgba(17, 24, 39, 0.16);
       transition: transform 0.15s ease, background 0.15s ease;
     }
-    .cta:hover { background: var(--brand-dark); transform: translateY(-1px); }
+    .cta:hover { background: var(--brand); transform: translateY(-1px); }
+    .trial-hint {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 640px;
+      margin: 36px auto 0;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 12px;
+      box-shadow: var(--shadow);
+    }
+    .stat strong {
+      display: block;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--brand);
+      letter-spacing: -0.02em;
+    }
+    .stat span {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 36px 0 24px;
+    }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 18px;
-      padding: 16px 0 72px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      padding-bottom: 56px;
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 26px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
     }
     .card h3 {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .card p {
       font-size: 14px;
       color: var(--muted);
     }
+
+    .privacy-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 56px;
+      box-shadow: var(--shadow);
+    }
+    .privacy-banner h3 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+    .privacy-banner p { font-size: 14px; color: var(--muted); max-width: 580px; }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-ghost:hover { border-color: var(--brand); color: var(--brand); }
+
     footer {
       border-top: 1px solid var(--border);
-      padding: 32px 0 48px;
+      padding: 28px 0 44px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      font-size: 14px;
+      font-size: 13px;
       color: var(--muted);
     }
     footer a { color: var(--muted); text-decoration: none; }
     footer a:hover { color: var(--brand); }
-    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+
+    @media (max-width: 600px) {
+      .stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .stat { padding: 12px 8px; }
+      .stat strong { font-size: 18px; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <a class="brand" href="index.html">
-        <img src="mimi-icon.png" alt="Mimi Icon" />
+        <img src="mimi-icon.png" alt="Mimi" />
         <span>Mimi</span>
       </a>
-      <nav>
-        <a href="privacy.html">Gizlilik</a>
-        <a href="terms.html">Kullanım Koşulları</a>
-        <a href="mailto:bavagir.dev@gmail.com">Destek</a>
-      </nav>
+      <div class="nav-wrap">
+        <nav>
+          <a href="privacy.html" data-i18n="navPrivacy">Gizlilik</a>
+          <a href="terms.html" data-i18n="navTerms">Koşullar</a>
+          <a href="mailto:bavagir.dev@gmail.com" data-i18n="navSupport">Destek</a>
+        </nav>
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="tr">🇹🇷 Türkçe</option>
+          <option value="en">🇺🇸 English</option>
+          <option value="de">🇩🇪 Deutsch</option>
+          <option value="es">🇪🇸 Español</option>
+          <option value="fr">🇫🇷 Français</option>
+          <option value="ru">🇷🇺 Русский</option>
+          <option value="ar">🇸🇦 العربية</option>
+        </select>
+      </div>
     </header>
 
     <section class="hero">
       <img class="hero-icon" src="mimi-icon.png" alt="Mimi App Icon" />
-      <div class="pill">40 Haftalık Hamilelik Rehberi</div>
-      <h1>Mucizeye Hazır Ol</h1>
-      <p class="lead">
+      <div>
+        <span class="pill" data-i18n="pill">40 Haftalık Hamilelik Rehberi</span>
+      </div>
+      <h1 data-i18n="heroTitle">Mucizeye Hazır Ol</h1>
+      <p class="lead" data-i18n="heroLead">
         Bebeğinin haftalık gelişimini, tekme sayacını, kasılma zamanlayıcısını,
         hastane çantanı ve doktor randevularını tek bir sakin alanda takip et.
       </p>
-      <a class="cta" href="https://apps.apple.com/app/id6851691255">
-        App Store’dan İndir
-      </a>
+      <div class="cta-wrap">
+        <a class="cta" href="https://apps.apple.com/app/id6851691255">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/>
+          </svg>
+          <span data-i18n="cta">App Store’dan İndir</span>
+        </a>
+        <span class="trial-hint" data-i18n="trialHint">7 gün ücretsiz dene · İstediğin zaman iptal et</span>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <strong>40</strong>
+          <span data-i18n="statWeeks">Haftalık Rehber</span>
+        </div>
+        <div class="stat">
+          <strong>16+</strong>
+          <span data-i18n="statTools">Takip Aracı</span>
+        </div>
+        <div class="stat">
+          <strong>100%</strong>
+          <span data-i18n="statPrivacy">Cihaz İçi Gizlilik</span>
+        </div>
+      </div>
     </section>
+
+    <h2 class="section-title" data-i18n="featuresTitle">İhtiyacın Olan Her Şey Tek Yerde</h2>
 
     <section class="grid">
       <div class="card">
-        <h3>Hafta Hafta Gelişim</h3>
-        <p>40 hafta boyunca bebeğinin boyutunu, gelişim adımlarını ve annedeki değişimleri takip et.</p>
+        <div class="icon-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <h3 data-i18n="f1Title">Hafta Hafta Gelişim</h3>
+        <p data-i18n="f1Body">40 hafta boyunca bebeğinin boyutunu, meyve karşılaştırmalarını ve annedeki değişimleri takip et.</p>
       </div>
+
       <div class="card">
-        <h3>Temel Takip Araçları</h3>
-        <p>Tekme sayacı, 5-1-1 kasılma zamanlayıcı, kilo grafiği, belirtiler ve nefes egzersizi elinin altında.</p>
+        <div class="icon-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <h3 data-i18n="f2Title">Tekme &amp; Kasılma Sayacı</h3>
+        <p data-i18n="f2Body">Tek dokunuşla tekme seansları başlat ve 5-1-1 kuralına göre kasılma aralıklarını ölç.</p>
       </div>
+
       <div class="card">
-        <h3>Önce Gizlilik</h3>
-        <p>Tüm kayıtların yalnızca kendi cihazında saklanır. Üyelik veya hesap oluşturma zorunluluğu yoktur.</p>
+        <div class="icon-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3 data-i18n="f3Title">Kilo, Belirti &amp; Günlük</h3>
+        <p data-i18n="f3Body">Kilo değişimini, günlük belirtilerini, ruh halini ve hamilelik anılarını düzenli kaydet.</p>
       </div>
+
+      <div class="card">
+        <div class="icon-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </div>
+        <h3 data-i18n="f4Title">Hastane Çantası &amp; Randevular</h3>
+        <p data-i18n="f4Body">Hazır doğum çantası listesi ve doktor randevu hatırlatıcılarıyla hiçbir detayı kaçırma.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h3 data-i18n="f5Title">Doktor Özeti &amp; Testler</h3>
+        <p data-i18n="f5Body">Kilo, tekme ve belirti özetini tek dokunuşla doktorunla paylaş ve sağlık testlerini planla.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h3 data-i18n="f6Title">Önce Gizlilik</h3>
+        <p data-i18n="f6Body">Tüm verilerin yalnızca kendi cihazında saklanır. Üyelik yok, hesap oluşturma zorunluluğu yok.</p>
+      </div>
+    </section>
+
+    <section class="privacy-banner">
+      <div>
+        <h3 data-i18n="bannerTitle">Verilerin Tamamen Sana Özel</h3>
+        <p data-i18n="bannerBody">
+          Mimi kişisel sağlık verilerini sunuculara yüklemez. İhtiyacın olduğunda JSON yedek alabilir veya destek için bize yazabilirsin.
+        </p>
+      </div>
+      <a class="btn-ghost" href="mailto:bavagir.dev@gmail.com" data-i18n="bannerBtn">bavagir.dev@gmail.com</a>
     </section>
 
     <footer>
       <span>© 2026 Mimi Team</span>
       <div class="footer-links">
-        <a href="privacy.html">Gizlilik Politikası</a>
-        <a href="terms.html">Kullanım Koşulları</a>
+        <a href="privacy.html" data-i18n="footerPrivacy">Gizlilik Politikası</a>
+        <a href="terms.html" data-i18n="footerTerms">Kullanım Koşulları</a>
         <a href="mailto:bavagir.dev@gmail.com">bavagir.dev@gmail.com</a>
       </div>
     </footer>
   </div>
+
+  <script>
+    const I18N = {
+      tr: {
+        navPrivacy: 'Gizlilik', navTerms: 'Koşullar', navSupport: 'Destek',
+        pill: '40 Haftalık Hamilelik Rehberi',
+        heroTitle: 'Mucizeye Hazır Ol',
+        heroLead: 'Bebeğinin haftalık gelişimini, tekme sayacını, kasılma zamanlayıcısını, hastane çantanı ve doktor randevularını tek bir sakin alanda takip et.',
+        cta: 'App Store’dan İndir',
+        trialHint: '7 gün ücretsiz dene · İstediğin zaman iptal et',
+        statWeeks: 'Haftalık Rehber', statTools: 'Takip Aracı', statPrivacy: 'Cihaz İçi Gizlilik',
+        featuresTitle: 'İhtiyacın Olan Her Şey Tek Yerde',
+        f1Title: 'Hafta Hafta Gelişim', f1Body: '40 hafta boyunca bebeğinin boyutunu, meyve karşılaştırmalarını ve annedeki değişimleri takip et.',
+        f2Title: 'Tekme & Kasılma Sayacı', f2Body: 'Tek dokunuşla tekme seansları başlat ve 5-1-1 kuralına göre kasılma aralıklarını ölç.',
+        f3Title: 'Kilo, Belirti & Günlük', f3Body: 'Kilo değişimini, günlük belirtilerini, ruh halini ve hamilelik anılarını düzenli kaydet.',
+        f4Title: 'Hastane Çantası & Randevular', f4Body: 'Hazır doğum çantası listesi ve doktor randevu hatırlatıcılarıyla hiçbir detayı kaçırma.',
+        f5Title: 'Doktor Özeti & Testler', f5Body: 'Kilo, tekme ve belirti özetini tek dokunuşla doktorunla paylaş ve sağlık testlerini planla.',
+        f6Title: 'Önce Gizlilik', f6Body: 'Tüm verilerin yalnızca kendi cihazında saklanır. Üyelik yok, hesap oluşturma zorunluluğu yok.',
+        bannerTitle: 'Verilerin Tamamen Sana Özel',
+        bannerBody: 'Mimi kişisel sağlık verilerini sunuculara yüklemez. İhtiyacın olduğunda JSON yedek alabilir veya destek için bize yazabilirsin.',
+        bannerBtn: 'bavagir.dev@gmail.com',
+        footerPrivacy: 'Gizlilik Politikası', footerTerms: 'Kullanım Koşulları',
+      },
+      en: {
+        navPrivacy: 'Privacy', navTerms: 'Terms', navSupport: 'Support',
+        pill: '40-Week Pregnancy Companion',
+        heroTitle: 'Ready for Your Miracle',
+        heroLead: 'Follow your baby’s weekly growth, kick counter, contraction timer, hospital bag, and prenatal appointments in one calm space.',
+        cta: 'Download on the App Store',
+        trialHint: 'Try 7 days free · Cancel anytime',
+        statWeeks: 'Weekly Guides', statTools: 'Care Tools', statPrivacy: 'On-Device Privacy',
+        featuresTitle: 'Every Essential Tool in One Place',
+        f1Title: 'Week-by-Week Growth', f1Body: 'Track baby’s size, fruit comparisons, and maternal changes across all 40 weeks.',
+        f2Title: 'Kick & Contraction Timers', f2Body: 'Log baby kicks in one tap and time contractions with 5-1-1 labor guidance.',
+        f3Title: 'Weight, Symptoms & Journal', f3Body: 'Record weight trends, daily symptoms, mood, and bump album memories effortlessly.',
+        f4Title: 'Hospital Bag & Appointments', f4Body: 'Stay ready with a curated hospital checklist and prenatal visit reminders.',
+        f5Title: 'Doctor Report & Tests', f5Body: 'Share a clean summary of your logs with your doctor and track recommended tests.',
+        f6Title: 'Private by Design', f6Body: 'Everything stays safely on your device. No account or sign-up ever required.',
+        bannerTitle: '100% Private, Always Yours',
+        bannerBody: 'Mimi never uploads your personal health records to external servers. Export a JSON backup anytime or reach out for support.',
+        bannerBtn: 'bavagir.dev@gmail.com',
+        footerPrivacy: 'Privacy Policy', footerTerms: 'Terms of Use',
+      },
+      de: {
+        navPrivacy: 'Datenschutz', navTerms: 'Nutzung', navSupport: 'Support',
+        pill: '40-Wochen-Schwangerschaftsguide',
+        heroTitle: 'Bereit für dein Wunder',
+        heroLead: 'Verfolge das Wachstum deines Babys, Trittzähler, Wehentimer, Kliniktasche und Arzttermine an einem ruhigen Ort.',
+        cta: 'Im App Store laden',
+        trialHint: '7 Tage kostenlos testen · Jederzeit kündbar',
+        statWeeks: 'Wochen-Guides', statTools: 'Tools', statPrivacy: 'Lokal & Privat',
+        featuresTitle: 'Alles Wichtige an einem Ort',
+        f1Title: 'Woche für Woche', f1Body: 'Begleite Größe, Entwicklungsschritte und Veränderungen über alle 40 Wochen.',
+        f2Title: 'Tritt- & Wehentimer', f2Body: 'Erfasse Kindsbewegungen mit einem Tipp und miss Wehen nach der 5-1-1-Regel.',
+        f3Title: 'Gewicht & Tagebuch', f3Body: 'Halte Gewicht, Symptome, Stimmung und Erinnerungen übersichtlich fest.',
+        f4Title: 'Kliniktasche & Termine', f4Body: 'Checkliste für die Geburt und Erinnerungen an deine Vorsorgetermine.',
+        f5Title: 'Arztbericht & Tests', f5Body: 'Teile eine klare Zusammenfassung mit deiner Ärztin und plane Vorsorgetests.',
+        f6Title: 'Privat von Anfang an', f6Body: 'Alle Daten bleiben sicher auf deinem Gerät. Kein Konto erforderlich.',
+        bannerTitle: '100 % Privat, immer für dich',
+        bannerBody: 'Mimi lädt keine persönlichen Gesundheitsdaten auf fremde Server hoch. Exportiere jederzeit ein JSON-Backup.',
+        bannerBtn: 'bavagir.dev@gmail.com',
+        footerPrivacy: 'Datenschutz', footerTerms: 'Nutzungsbedingungen',
+      },
+      es: {
+        navPrivacy: 'Privacidad', navTerms: 'Términos', navSupport: 'Soporte',
+        pill: 'Guía de Embarazo de 40 Semanas',
+        heroTitle: 'Lista para tu milagro',
+        heroLead: 'Sigue el crecimiento semanal de tu bebé, contador de patadas, contracciones, bolsa del hospital y citas médicas en un espacio tranquilo.',
+        cta: 'Descargar en App Store',
+        trialHint: 'Prueba 7 días gratis · Cancela cuando quieras',
+        statWeeks: 'Semanas', statTools: 'Herramientas', statPrivacy: 'Privacidad Local',
+        featuresTitle: 'Todo lo esencial en un solo lugar',
+        f1Title: 'Semana a semana', f1Body: 'Conoce el tamaño de tu bebé, hitos y cambios maternos durante las 40 semanas.',
+        f2Title: 'Patadas y contracciones', f2Body: 'Registra patadas con un toque y mide contracciones con la guía 5-1-1.',
+        f3Title: 'Peso, síntomas y diario', f3Body: 'Guarda tu evolución de peso, síntomas diarios, estado de ánimo y recuerdos.',
+        f4Title: 'Bolsa y citas médicas', f4Body: 'Lista lista para el hospital y recordatorios de tus controles prenatales.',
+        f5Title: 'Resumen médico y pruebas', f5Body: 'Comparte un resumen claro con tu médico y organiza tus análisis.',
+        f6Title: 'Privacidad por diseño', f6Body: 'Todo permanece seguro en tu dispositivo. Sin cuentas ni registros.',
+        bannerTitle: '100 % Privado, siempre tuyo',
+        bannerBody: 'Mimi nunca sube tus datos de salud a servidores externos. Exporta una copia JSON cuando lo necesites.',
+        bannerBtn: 'bavagir.dev@gmail.com',
+        footerPrivacy: 'Política de Privacidad', footerTerms: 'Términos de Uso',
+      },
+      fr: {
+        navPrivacy: 'Confidentialité', navTerms: 'Conditions', navSupport: 'Support',
+        pill: 'Guide de Grossesse 40 Semaines',
+        heroTitle: 'Prête pour ce miracle',
+        heroLead: 'Suivez la croissance de votre bébé, les coups de pied, les contractions, la valise de maternité et vos rendez-vous en toute sérénité.',
+        cta: 'Télécharger sur l’App Store',
+        trialHint: '7 jours gratuits · Annulable à tout moment',
+        statWeeks: 'Semaines', statTools: 'Outils', statPrivacy: '100 % Local',
+        featuresTitle: 'Tout l’essentiel au même endroit',
+        f1Title: 'Suivi semaine par semaine', f1Body: 'Suivez la taille de votre bébé et vos changements tout au long des 40 semaines.',
+        f2Title: 'Coups de pied & Contractions', f2Body: 'Enregistrez les mouvements en un geste et mesurez vos contractions.',
+        f3Title: 'Poids, symptômes & journal', f3Body: 'Notez votre courbe de poids, vos symptômes et vos souvenirs précieux.',
+        f4Title: 'Valise & Rendez-vous', f4Body: 'Préparez votre valise de maternité et ne manquez aucun examen.',
+        f5Title: 'Bilan médecin & Examens', f5Body: 'Partagez un résumé clair avec votre médecin et suivez vos bilans.',
+        f6Title: 'Privé par conception', f6Body: 'Toutes vos données restent sur votre appareil. Aucun compte requis.',
+        bannerTitle: '100 % Privé, toujours à vous',
+        bannerBody: 'Mimi n’envoie jamais vos données de santé sur des serveurs externes. Exportez une sauvegarde JSON à tout moment.',
+        bannerBtn: 'bavagir.dev@gmail.com',
+        footerPrivacy: 'Confidentialité', footerTerms: 'Conditions d’utilisation',
+      },
+      ru: {
+        navPrivacy: 'Приватность', navTerms: 'Условия', navSupport: 'Поддержка',
+        pill: 'Гид по беременности на 40 недель',
+        heroTitle: 'Готовы к чуду',
+        heroLead: 'Отслеживайте развитие малыша по неделям, счётчик шевелений, таймер схваток, сумку в роддом и визиты к врачу в одном спокойном приложении.',
+        cta: 'Загрузить в App Store',
+        trialHint: '7 дней бесплатно · Отмена в любой момент',
+        statWeeks: 'Недель гида', statTools: 'Инструментов', statPrivacy: 'На устройстве',
+        featuresTitle: 'Всё нужное в одном месте',
+        f1Title: 'Неделя за неделей', f1Body: 'Размеры малыша, этапы развития и изменения в организме все 40 недель.',
+        f2Title: 'Шевеления и схватки', f2Body: 'Удобный счётчик шевелений и таймер схваток по правилу 5-1-1.',
+        f3Title: 'Вес, симптомы и дневник', f3Body: 'Записывайте динамику веса, самочувствие и памятные моменты.',
+        f4Title: 'Сумка в роддом и приёмы', f4Body: 'Готовый список вещей в роддом и напоминания о визитах к врачу.',
+        f5Title: 'Отчёт для врача', f5Body: 'Делитесь сводкой с врачом и планируйте важные обследования.',
+        f6Title: 'Приватность прежде всего', f6Body: 'Все данные хранятся только на вашем устройстве. Без регистрации.',
+        bannerTitle: '100 % Приватно, только для вас',
+        bannerBody: 'Mimi не передаёт ваши личные медицинские данные на серверы. Вы всегда можете сделать резервную копию JSON.',
+        bannerBtn: 'bavagir.dev@gmail.com',
+        footerPrivacy: 'Политика конфиденциальности', footerTerms: 'Условия использования',
+      },
+      ar: {
+        navPrivacy: 'الخصوصية', navTerms: 'الشروط', navSupport: 'الدعم',
+        pill: 'دليل الحمل لمدة 40 أسبوعاً',
+        heroTitle: 'استعدّي للمعجزة',
+        heroLead: 'تابعي نمو طفلك أسبوعاً بأسبوع، عدّاد الركلات، مؤقت الانقباضات، حقيبة المستشفى ومواعيد الطبيب في مساحة هادئة واحدة.',
+        cta: 'حمّلي من App Store',
+        trialHint: '7 أيام مجاناً · يمكنك الإلغاء في أي وقت',
+        statWeeks: 'أسبوعاً', statTools: 'أداة متابعة', statPrivacy: 'خصوصية على الجهاز',
+        featuresTitle: 'كل ما تحتاجينه في مكان واحد',
+        f1Title: 'نمو الطفل أسبوعياً', f1Body: 'تابعي حجم طفلك ومراحل نموه وتغيرات الأم طوال 40 أسبوعاً.',
+        f2Title: 'عدّاد الركلات والانقباضات', f2Body: 'سجّلي ركلات طفلك بلمسة واحدة وقيسي الانقباضات بدقة.',
+        f3Title: 'الوزن والأعراض واليوميات', f3Body: 'احفظي قياسات الوزن والأعراض اليومية وذكريات الحمل بسهولة.',
+        f4Title: 'حقيبة المستشفى والمواعيد', f4Body: 'قائمة جاهزة للمستشفى وتذكيرات بمواعيد المتابعة الطبية.',
+        f5Title: 'ملخص الطبيب والفحوصات', f5Body: 'شاركي ملخصاً مرتباً مع طبيبك وتابعي الفحوصات الموصى بها.',
+        f6Title: 'الخصوصية أولاً', f6Body: 'تبقى جميع بياناتك بأمان على جهازك فقط دون الحاجة لإنشاء حساب.',
+        bannerTitle: 'خصوصية تامة، لكِ وحدكِ',
+        bannerBody: 'لا يرفع تطبيق Mimi بياناتك الصحية إلى خوادم خارجية. يمكنك تصدير نسخة احتياطية JSON في أي وقت.',
+        bannerBtn: 'bavagir.dev@gmail.com',
+        footerPrivacy: 'سياسة الخصوصية', footerTerms: 'شروط الاستخدام',
+      }
+    };
+
+    function applyLang(lang) {
+      const code = I18N[lang] ? lang : 'en';
+      const dict = I18N[code];
+      document.documentElement.lang = code;
+      document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langSelect').value = code;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      try { localStorage.setItem('mimi_lang', code); } catch {}
+    }
+
+    const saved = (() => { try { return localStorage.getItem('mimi_lang'); } catch { return null; } })();
+    const browserLang = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    applyLang(saved || (I18N[browserLang] ? browserLang : 'en'));
+    document.getElementById('langSelect').addEventListener('change', (e) => applyLang(e.target.value));
+  </script>
 </body>
 </html>

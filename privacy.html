@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gizlilik Politikası — Mimi</title>
+  <title>Privacy Policy — Mimi</title>
   <link rel="icon" type="image/png" href="mimi-icon.png" />
   <style>
     body {
@@ -15,36 +15,69 @@
       line-height: 1.7;
       background: #fafafa;
     }
-    h1 { font-size: 28px; margin-bottom: 8px; }
-    h2 { font-size: 18px; margin-top: 28px; margin-bottom: 8px; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    h1 { font-size: 28px; margin-bottom: 6px; }
+    h2 { font-size: 18px; margin-top: 26px; margin-bottom: 8px; }
     p, li { color: #374151; font-size: 15px; }
-    a { color: #ef4444; }
-    .meta { color: #6b7280; font-size: 13px; margin-bottom: 28px; }
+    a { color: #ef4444; text-decoration: none; font-weight: 600; }
+    .meta { color: #6b7280; font-size: 13px; margin-bottom: 24px; }
+    select { padding: 6px 12px; border-radius: 999px; border: 1px solid #e5e7eb; background: #fff; font-size: 13px; }
   </style>
 </head>
 <body>
-  <p><a href="index.html">← Mimi Ana Sayfa</a></p>
-  <h1>Gizlilik Politikası</h1>
-  <p class="meta">Son güncelleme: 24 Aralık 2026</p>
-
-  <p><strong>Mimi: Hamilelik Takibi</strong> olarak gizliliğinize en yüksek önemi veriyoruz. Bu politika, uygulamayı kullanırken verilerinizin nasıl işlendiğini açıklar.</p>
-
-  <h2>1. Cihaz İçi Veri Saklama</h2>
-  <p>Gebelik haftanız, tekme ve kasılma kayıtlarınız, kilo geçmişiniz, notlarınız ve albüm fotoğraflarınız yalnızca kendi cihazınızda yerel olarak saklanır. Hesap açmanız gerekmez ve kişisel sağlık verileriniz sunucularımıza gönderilmez.</p>
-
-  <h2>2. İzinler</h2>
-  <ul>
-    <li><strong>Bildirimler:</strong> Yalnızca randevu ve günlük ipucu hatırlatmaları için izninizle kullanılır.</li>
-    <li><strong>Fotoğraf Arşivi:</strong> Yalnızca albüm veya hamilelik özetinizi kaydetmek/paylaşmak istediğinizde kullanılır.</li>
-  </ul>
-
-  <h2>3. Abonelikler ve Reklamlar</h2>
-  <p>Ücretsiz sürümde reklam gösterimi için Google Mobile Ads, Pro abonelik işlemleri için Apple App Store ve RevenueCat altyapısı kullanılmaktadır. Ödeme bilgileriniz Apple tarafından işlenir ve tarafımızca görülmez.</p>
-
-  <h2>4. Tıbbi Uyarı</h2>
-  <p>Uygulamadaki tüm içerikler yalnızca bilgilendirme amaçlıdır ve profesyonel tıbbi tavsiye, teşhis veya tedavi yerine geçmez.</p>
-
-  <h2>5. İletişim</h2>
-  <p>Sorularınız ve destek talepleriniz için bize <a href="mailto:bavagir.dev@gmail.com">bavagir.dev@gmail.com</a> adresinden ulaşabilirsiniz.</p>
+  <div class="top">
+    <a href="index.html" id="backLink">← Mimi</a>
+    <select id="langSelect" aria-label="Language">
+      <option value="tr">🇹🇷 Türkçe</option>
+      <option value="en">🇺🇸 English</option>
+    </select>
+  </div>
+  <div id="content"></div>
+  <script>
+    const COPY = {
+      tr: `<h1>Gizlilik Politikası</h1>
+        <p class="meta">Son güncelleme: 24 Aralık 2026</p>
+        <p><strong>Mimi: Hamilelik Takibi</strong> olarak gizliliğinize en yüksek önemi veriyoruz. Bu politika, uygulamayı kullanırken verilerinizin nasıl işlendiğini açıklar.</p>
+        <h2>1. Cihaz İçi Veri Saklama</h2>
+        <p>Gebelik haftanız, tekme ve kasılma kayıtlarınız, kilo geçmişiniz, notlarınız ve albüm fotoğraflarınız yalnızca kendi cihazınızda yerel olarak saklanır. Hesap açmanız gerekmez ve kişisel sağlık verileriniz sunucularımıza gönderilmez.</p>
+        <h2>2. İzinler</h2>
+        <ul>
+          <li><strong>Bildirimler:</strong> Yalnızca randevu ve günlük ipucu hatırlatmaları için izninizle kullanılır.</li>
+          <li><strong>Fotoğraf Arşivi:</strong> Yalnızca albüm veya hamilelik özetinizi kaydetmek/paylaşmak istediğinizde kullanılır.</li>
+        </ul>
+        <h2>3. Abonelikler ve Reklamlar</h2>
+        <p>Ücretsiz sürümde reklam gösterimi için Google Mobile Ads, Pro abonelik işlemleri için Apple App Store ve RevenueCat altyapısı kullanılmaktadır. Ödeme bilgileriniz Apple tarafından işlenir ve tarafımızca görülmez.</p>
+        <h2>4. Tıbbi Uyarı</h2>
+        <p>Uygulamadaki tüm içerikler yalnızca bilgilendirme amaçlıdır ve profesyonel tıbbi tavsiye, teşhis veya tedavi yerine geçmez.</p>
+        <h2>5. İletişim</h2>
+        <p>Sorularınız için bize <a href="mailto:bavagir.dev@gmail.com">bavagir.dev@gmail.com</a> adresinden ulaşabilirsiniz.</p>`,
+      en: `<h1>Privacy Policy</h1>
+        <p class="meta">Last updated: December 24, 2026</p>
+        <p>At <strong>Mimi: Pregnancy Tracker</strong>, your privacy comes first. This policy explains how your information is handled when you use the app.</p>
+        <h2>1. On-Device Data Storage</h2>
+        <p>Your pregnancy dates, kick sessions, contractions, weight logs, journal notes, and album photos are stored locally on your device. No account is required, and personal health logs are never uploaded to our servers.</p>
+        <h2>2. Permissions</h2>
+        <ul>
+          <li><strong>Notifications:</strong> Used only with your permission for appointment and daily reminders.</li>
+          <li><strong>Photo Library:</strong> Accessed only when you choose to save or share a memory or pregnancy summary.</li>
+        </ul>
+        <h2>3. Subscriptions &amp; Ads</h2>
+        <p>Google Mobile Ads is used in the free tier, and Apple App Store / RevenueCat handle Pro subscriptions. Payment details are processed directly by Apple.</p>
+        <h2>4. Medical Disclaimer</h2>
+        <p>All content in Mimi is for informational purposes only and does not replace professional medical advice, diagnosis, or treatment.</p>
+        <h2>5. Contact</h2>
+        <p>For questions or support, contact <a href="mailto:bavagir.dev@gmail.com">bavagir.dev@gmail.com</a>.</p>`
+    };
+    function render(l) {
+      const code = l === 'tr' ? 'tr' : 'en';
+      document.documentElement.lang = code;
+      document.getElementById('langSelect').value = code;
+      document.getElementById('content').innerHTML = COPY[code];
+    }
+    const saved = (() => { try { return localStorage.getItem('mimi_lang'); } catch { return null; } })();
+    const initLang = saved === 'tr' || (navigator.language || '').startsWith('tr') ? 'tr' : 'en';
+    render(initLang);
+    document.getElementById('langSelect').addEventListener('change', (e) => render(e.target.value));
+  </script>
 </body>
 </html>
