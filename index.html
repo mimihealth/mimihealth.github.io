@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mimi — Hamilelik Takibi</title>
+  <meta name="description" content="Bebeğinin 40 haftalık gelişimini, tekme sayacını, kasılma zamanlayıcısını ve doktor randevularını tek yerden sevgiyle takip et." />
+  <link rel="icon" type="image/png" href="mimi-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --brand: #ef4444;
+      --brand-dark: #dc2626;
+      --brand-soft: rgba(239, 68, 68, 0.08);
+      --border: rgba(17, 24, 39, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 50% 0%, rgba(239, 68, 68, 0.08) 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+    }
+    nav {
+      display: flex;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    nav a:hover { color: var(--brand); }
+    .hero {
+      text-align: center;
+      padding: 56px 0 64px;
+    }
+    .hero-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 26px;
+      box-shadow: 0 18px 40px rgba(239, 68, 68, 0.18);
+      margin-bottom: 28px;
+    }
+    .pill {
+      display: inline-block;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(34px, 5vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 18px;
+    }
+    .lead {
+      max-width: 580px;
+      margin: 0 auto 32px;
+      font-size: 18px;
+      color: var(--muted);
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 15px 28px;
+      border-radius: 16px;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(239, 68, 68, 0.28);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .cta:hover { background: var(--brand-dark); transform: translateY(-1px); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      padding: 16px 0 72px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+    }
+    .card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 48px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--brand); }
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="index.html">
+        <img src="mimi-icon.png" alt="Mimi Icon" />
+        <span>Mimi</span>
+      </a>
+      <nav>
+        <a href="privacy.html">Gizlilik</a>
+        <a href="terms.html">Kullanım Koşulları</a>
+        <a href="mailto:bavagir.dev@gmail.com">Destek</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <img class="hero-icon" src="mimi-icon.png" alt="Mimi App Icon" />
+      <div class="pill">40 Haftalık Hamilelik Rehberi</div>
+      <h1>Mucizeye Hazır Ol</h1>
+      <p class="lead">
+        Bebeğinin haftalık gelişimini, tekme sayacını, kasılma zamanlayıcısını,
+        hastane çantanı ve doktor randevularını tek bir sakin alanda takip et.
+      </p>
+      <a class="cta" href="https://apps.apple.com/app/id6851691255">
+        App Store’dan İndir
+      </a>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Hafta Hafta Gelişim</h3>
+        <p>40 hafta boyunca bebeğinin boyutunu, gelişim adımlarını ve annedeki değişimleri takip et.</p>
+      </div>
+      <div class="card">
+        <h3>Temel Takip Araçları</h3>
+        <p>Tekme sayacı, 5-1-1 kasılma zamanlayıcı, kilo grafiği, belirtiler ve nefes egzersizi elinin altında.</p>
+      </div>
+      <div class="card">
+        <h3>Önce Gizlilik</h3>
+        <p>Tüm kayıtların yalnızca kendi cihazında saklanır. Üyelik veya hesap oluşturma zorunluluğu yoktur.</p>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Mimi Team</span>
+      <div class="footer-links">
+        <a href="privacy.html">Gizlilik Politikası</a>
+        <a href="terms.html">Kullanım Koşulları</a>
+        <a href="mailto:bavagir.dev@gmail.com">bavagir.dev@gmail.com</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
